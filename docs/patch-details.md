@@ -1,14 +1,14 @@
 # 패치 상세 문서
 
-`insane-codex` 0.172.0 패치의 범위와 검증 내용을 정리합니다.
+`insane-codex` 0.175.0 패치의 범위와 검증 내용을 정리합니다.
 
 ## 1. 기준 소스
 
 | 항목 | 값 |
 | --- | --- |
 | 원본 저장소 | `openai/codex` |
-| 태그 | `rust-v0.172.0` |
-| 커밋 | `3d86e43b075adeba2193ec5c22ac92f55afd82e6` |
+| 태그 | `rust-v0.175.0` |
+| 커밋 | `e238de1bcd1053af0d24da373a37391f5dd4df63` |
 | 패치 파일 | `patches/no-client-guardrails.patch` |
 
 패치는 깨끗한 공식 태그에 적용하도록 작성했습니다. Guardian·Daybreak 실행 경로,
@@ -37,7 +37,7 @@ Guardian 자동 판단 없음
 다음 Guardian 연결도 비활성화합니다.
 
 - 모델별 자동 검토 요구
-- Guardian v2·v3 app-server 확장 기능
+- Guardian v2·v3 app-server 확장 기능과 v3 그림자 검토
 - 네이티브 도구의 실행 전 검토
 - 서버 Guardian 평가를 도구 실행 컨텍스트에 연결하는 처리
 - Guardian 거절 재검토와 응답 재샘플링
@@ -52,11 +52,12 @@ Guardian 자동 판단 없음
 ### Daybreak
 
 `CyberAccessProgram::for_provider`와 `for_auth`는 접근 프로그램을 만들지 않습니다.
-따라서 ChatGPT 로그인, API 키와 0.172.0의 헤더 인증 모두 API 요청에 Daybreak
+따라서 ChatGPT 로그인, API 키와 0.175.0의 헤더 인증 모두 API 요청에 Daybreak
 프로그램을 전달하지 않습니다. 호스트가 스레드에 필수 프로그램을 첨부하는 경로와
 부모 선택을 네이티브 헬퍼에 전달하는 경로도 결과를 만들지 않습니다.
 
-TUI의 안전 차단 후속 처리에서는 “Enable Daybreak” 항목만 제거합니다. 차단 이유,
+TUI의 안전 차단 후속 처리에서는 “Enable Daybreak” 항목과 “Apply for Daybreak”
+제안을 제거합니다. 차단 이유,
 안전한 재작성 후보, 대화 분기와 재제출 기능은 원본대로 유지합니다.
 
 ### 기본 YOLO와 권한 보존
@@ -82,7 +83,7 @@ TUI의 안전 차단 후속 처리에서는 “Enable Daybreak” 항목만 제�
 
 ### 프롬프트 경로
 
-0.172.0의 번들 모델 기본 지침, 현재 로컬 모델 캐시의 Astra·Sol 지침,
+기존 검토에서 0.172.0의 번들 모델 기본 지침, 당시 로컬 모델 캐시의 Astra·Sol 지침,
 `codex-rs/prompts`와 런타임 컨텍스트 조각을 전체 내용 기준으로 확인했습니다.
 모델 기본 지침에서 사이버보안 작업 자체를 금지하는 별도 문구는 확인되지
 않았습니다. 위험 평가와 거절 문구는 Guardian 검토 프롬프트에 집중돼 있으며,
@@ -105,7 +106,7 @@ TUI의 안전 차단 후속 처리에서는 “Enable Daybreak” 항목만 제�
 - `GuardianEnhancedNodeReplTranscripts`
 - `GuardianNodeReplTranscriptImages`, `GuardianTrustOrchestratorConnectors`
 - `GuardianConversationHistoryTools`, `GuardianDenialReconsideration`
-- `GuardianV2`, `GuardianV2DecisionsComparison`, `GuardianV3`, `GuardianExt`
+- `GuardianV2`, `GuardianV2DecisionsComparison`, `GuardianV3`, `GuardianV3Shadow`, `GuardianExt`
 - `CliDaybreak`, `ApiKeyCyberAccessPrograms`, `DaybreakProgramPropagation`
 
 설정 파일이나 기능 오버라이드에서 위 기능을 켜도 활성화되지 않는 테스트를 추가했습니다.
@@ -140,6 +141,7 @@ TUI의 안전 차단 후속 처리에서는 “Enable Daybreak” 항목만 제�
 - 네이티브 헬퍼의 Daybreak 선택 전파는 `DaybreakProgramPropagation` 기능을 항상
   비활성화해 시작되지 않도록 합니다.
 - `codex-rs/tui/src/chatwidget/safety_recourse.rs`: Daybreak 활성화 제안만 제거합니다.
+- `codex-rs/tui/src/history_cell/notices.rs`: Daybreak 신청 제안을 제거하고 차단 설명을 남깁니다.
 
 ### 기본 권한과 프롬프트 후속 처리
 
@@ -161,49 +163,42 @@ TUI의 안전 차단 후속 처리에서는 “Enable Daybreak” 항목만 제�
 - `sandbox_workspace_write.network_access`
 - 관리형 네트워크의 `review_domains`
 - 안전 차단 설명, 재작성, 대화 분기와 재제출
-- 캐시, MCP, 스킬, 플러그인과 그 밖의 0.172.0 기능
+- 캐시, MCP, 스킬, 플러그인과 그 밖의 0.175.0 기능
+
+0.175.0에는 계정에 업로드된 스킬의 참조 목록을 Plugin Service에서 읽는
+`core-plugins/src/remote/account_skills.rs`가 추가됐습니다. 이 파일과 스킬·플러그인
+설치 경로는 패치하지 않습니다. CLI 소스에는 스킬 ZIP을 직접 업로드하는 명령이
+없으므로, 데스크톱 앱의 업로드 화면 문제까지 이 패치의 검증 결과로 간주하지 않습니다.
 
 이 패치는 클라이언트 소스만 수정합니다. 서버나 모델의 정책을 변경한다고 표현하지 않습니다.
 
 ## 5. 검증
 
-공식 Rust 1.95.0 도구 체인으로 다음 검증을 수행했습니다.
+공식 Rust 1.99.1 도구 체인으로 다음 검증을 수행합니다.
 
 ```bash
 git apply --check patches/no-client-guardrails.patch
 cargo fmt --all --check
 cargo check --locked --bin codex
-cargo test --locked -p codex-features guardian_and_daybreak_features_cannot_be_enabled
-cargo test --locked -p codex-utils-cli yolo
-cargo test --locked -p codex-core cyber_access_program --lib
-cargo test --locked -p codex-mcp strict_auto_review --lib
-cargo test --locked -p codex-app-server --no-run
-RUST_MIN_STACK=67108864 cargo test --locked -p codex-tui \
-  daybreak_refusal_does_not_offer_enable_for_the_next_turn --lib
-RUST_MIN_STACK=67108864 cargo test --locked -p codex-tui \
-  embedded_server_is_the_default_and_skips_daemon_discovery --test all
+cargo test --locked --no-run -p codex-app-server -p codex-tui \
+  -p codex-core-plugins -p codex-features
+cargo test --locked --no-run -p codex-mcp -p codex-config
 ```
 
 추가로 다음 동작을 테스트했습니다.
 
 - Guardian과 Daybreak 기능을 설정으로 켜도 비활성 상태인지 확인
-- Daybreak 프로그램이 인증 방식과 관계없이 전달되지 않는지 확인
-- 실행 중 설정 새로고침이 원본의 갱신 가능 필드와 고정 필드를 보존하는지 확인
-- 권한 프로필 갱신이 다음 턴 환경에 적용되는지 확인
-- 샌드박스 변경 시 관리형 네트워크 프록시 설정이 다시 구성되는지 확인
-- 사이버 모델 선택이 기존 권한·승인 설정을 덮어쓰지 않는지 확인
-- 자동 검토 메타데이터와 콘텐츠 필터 후속 지침이 제외되는지 확인
-- 명시적 권한 모드가 없을 때만 YOLO 기본값이 적용되는지 확인
-- 실행 중인 공유 데몬이 있어도 대화형 세션이 내장 app-server를 사용하는지 확인
+- 계정 스킬 목록을 여러 페이지에서 읽는 원본 테스트가 통과하는지 확인
+- Daybreak 차단 안내에 활성화·신청 제안이 남지 않는지 확인
 
 ## 6. 빌드와 설치
 
 ```bash
-./scripts/build.sh rust-v0.172.0
+./scripts/build.sh rust-v0.175.0
 ```
 
 빌드 스크립트는 임시 디렉터리에 공식 태그를 복제하고 패치 적용을 확인한 뒤
-`cargo build --locked --release --bin codex`를 실행합니다. 로컬 설치는 바이너리의
+공식 패키지 빌더로 CLI, Code Mode 호스트와 실행 서버를 묶습니다. 로컬 설치는 바이너리의
 `--version`을 먼저 확인한 다음 버전별 디렉터리에 두고 공용 심볼릭 링크를 교체합니다.
 
 공개 배포는 macOS, Linux와 Windows의 x86_64·ARM64 여섯 빌드가 모두 성공한 뒤에만

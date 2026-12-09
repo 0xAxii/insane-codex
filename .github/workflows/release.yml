@@ -35,7 +35,7 @@ jobs:
           - runner: windows-11-arm
             target: aarch64-pc-windows-msvc
     env:
-      UPSTREAM_TAG: rust-v0.172.0
+      UPSTREAM_TAG: rust-v0.175.0
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
       CARGO_PROFILE_RELEASE_LTO: "false"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
@@ -62,7 +62,7 @@ jobs:
             build-essential pkg-config libcap-dev libasound2-dev
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582 # 1.95.0
+        uses: dtolnay/rust-toolchain@263313d2989f864a2b8613f97277288638e7d8f8 # 1.99.1
         with:
           targets: ${{ matrix.target }}
 
@@ -108,7 +108,9 @@ jobs:
           test -x "package/bin/insane-codex${suffix}"
           test -x "package/bin/codex-code-mode-host${suffix}"
           test -x "package/bin/codex-exec-server${suffix}"
-          "package/bin/insane-codex${suffix}" --version
+          version_output="$("package/bin/insane-codex${suffix}" --version)"
+          test "$version_output" = "codex-cli 0.175.0"
+          echo "$version_output"
           "package/bin/codex-code-mode-host${suffix}" --help
 
       - name: Package Unix binary
@@ -181,9 +183,9 @@ jobs:
         run: |
           set -euo pipefail
           cat > release-notes.md <<'EOF'
-          Patched OpenAI Codex CLI 0.172.0 binaries.
+          Patched OpenAI Codex CLI 0.175.0 binaries.
 
-          The binaries are built from `rust-v0.172.0` after applying
+          The binaries are built from `rust-v0.175.0` after applying
           `patches/no-client-guardrails.patch`. See the repository README and
           patch details before installing.
 

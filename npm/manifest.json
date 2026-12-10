@@ -1,31 +1,31 @@
 {
-  "codexVersion": "0.172.0",
-  "releaseTag": "v0.172.0-insane.4",
+  "codexVersion": "0.175.0",
+  "releaseTag": "v0.175.0-insane.1",
   "repository": "0xAxii/insane-codex",
   "assets": {
     "aarch64-apple-darwin": {
       "file": "insane-codex-aarch64-apple-darwin.tar.gz",
-      "sha256": "e7f81dc1958513e82eb50204f5e68226afd2d06137e96124a6019827a6886727"
+      "sha256": "3056beab0c74dcb2cea7b6b8cda959acd924cba514621cb806f76b04655ed3b0"
     },
     "aarch64-pc-windows-msvc": {
       "file": "insane-codex-aarch64-pc-windows-msvc.zip",
-      "sha256": "3970ed3e1524d12d7e625df0ffa47b324beb0a2c4a5b7b7f6de5290b76621ca6"
+      "sha256": "1ceaeb0473b148ea764637096a4beb3ed4a3230c054133d6a12eef13f6335a59"
     },
     "aarch64-unknown-linux-gnu": {
       "file": "insane-codex-aarch64-unknown-linux-gnu.tar.gz",
-      "sha256": "d24acc24e5f21a3f8c5970d96d1507aee7e2febc5365edef04c1d05389718034"
+      "sha256": "d0c1184419cabfe4164e935ed3cec5f0adf91b19b19e64550a9d881742071a51"
     },
     "x86_64-apple-darwin": {
       "file": "insane-codex-x86_64-apple-darwin.tar.gz",
-      "sha256": "8787a02ab1eef00b6f58260511d65753b61034a269898c3462eb545efc748f60"
+      "sha256": "24b12c09e93d211a1a8083f18c2d02859db5f5204974950607d4ebe1f52333c4"
     },
     "x86_64-pc-windows-msvc": {
       "file": "insane-codex-x86_64-pc-windows-msvc.zip",
-      "sha256": "a854f99d733cecb8b6e74944e8fbe1d279817bde3da6a3123aced6a2411685cb"
+      "sha256": "c88f1ab148b0229a5b92390ee4241b180971451a879f52a394a189070fcfdd8c"
     },
     "x86_64-unknown-linux-gnu": {
       "file": "insane-codex-x86_64-unknown-linux-gnu.tar.gz",
-      "sha256": "327bc9828ee7b808eed322540578b9577f7a13ff022cc6a8e1fea4ec7d45f1d4"
+      "sha256": "d40412b012f4d9b80226c884aba6de51a36db9c0b65f9595ee34d5cea64279d7"
     }
   }
 }

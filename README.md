@@ -13,15 +13,16 @@ OpenAI Codex CLI에서 Guardian과 Daybreak의 클라이언트 측 경로만 비
 설치하면 `insane-codex` 명령을 사용할 수 있습니다. Node.js 18 이상이 필요합니다.
 
 ```bash
-npm install -g insane-codex
+npm install -g --allow-scripts=insane-codex insane-codex
 insane-codex --version
 insane-codex
 ```
 
 패키지의 postinstall 스크립트는 현재 운영체제와 CPU에 맞는 바이너리를 GitHub
 Releases에서 내려받습니다. 다운로드한 파일의 SHA-256 해시, 보조 실행 파일과
-패키지에 기록된 Codex CLI 버전을 확인한 뒤 설치합니다. npm에서 설치 스크립트를 비활성화한 환경에서는
-postinstall 실행을 허용해야 합니다.
+패키지에 기록된 Codex CLI 버전을 확인한 뒤 설치합니다. npm 11은 전역 패키지의
+설치 스크립트를 기본 차단하므로 위 명령처럼 `--allow-scripts=insane-codex`를 지정해야
+바이너리와 Code Mode 호스트가 설치됩니다.
 
 일반 대화형 실행은 공유 백그라운드 데몬 대신 같은 패치 바이너리에 포함된
 app-server를 사용합니다. 따라서 CLI를 갱신한 뒤 구버전 데몬에 연결되는 문제를

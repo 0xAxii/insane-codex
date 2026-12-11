@@ -1,6 +1,6 @@
 {
   "name": "insane-codex",
-  "version": "0.175.0-insane.1",
+  "version": "0.177.0-insane.1",
   "description": "Patched Codex CLI with client-side Guardian and Daybreak paths disabled",
   "license": "UNLICENSED",
   "author": "0xAxii",

@@ -35,7 +35,7 @@ jobs:
           - runner: windows-11-arm
             target: aarch64-pc-windows-msvc
     env:
-      UPSTREAM_TAG: rust-v0.175.0
+      UPSTREAM_TAG: rust-v0.177.0
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
       CARGO_PROFILE_RELEASE_LTO: "false"
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
@@ -109,7 +109,7 @@ jobs:
           test -x "package/bin/codex-code-mode-host${suffix}"
           test -x "package/bin/codex-exec-server${suffix}"
           version_output="$("package/bin/insane-codex${suffix}" --version)"
-          test "$version_output" = "codex-cli 0.175.0"
+          test "$version_output" = "codex-cli 0.177.0"
           echo "$version_output"
           "package/bin/codex-code-mode-host${suffix}" --help
 
@@ -183,9 +183,9 @@ jobs:
         run: |
           set -euo pipefail
           cat > release-notes.md <<'EOF'
-          Patched OpenAI Codex CLI 0.175.0 binaries.
+          Patched OpenAI Codex CLI 0.177.0 binaries.
 
-          The binaries are built from `rust-v0.175.0` after applying
+          The binaries are built from `rust-v0.177.0` after applying
           `patches/no-client-guardrails.patch`. See the repository README and
           patch details before installing.
 

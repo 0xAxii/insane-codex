@@ -1,13 +1,13 @@
 # 패치 상세 문서
 
-`insane-codex` 0.177.0 패치의 범위와 검증 내용을 정리합니다.
+`insane-codex` 0.177.4 패치의 범위와 검증 내용을 정리합니다.
 
 ## 1. 기준 소스
 
 | 항목 | 값 |
 | --- | --- |
 | 원본 저장소 | `openai/codex` |
-| 태그 | `rust-v0.177.0` |
+| 태그 | `rust-v0.177.4` |
 | 커밋 | `bc9a4ef2a0554de1e1f8f31733098cf4879efcab` |
 | 패치 파일 | `patches/no-client-guardrails.patch` |
 
@@ -53,7 +53,7 @@ Guardian 자동 판단 없음
 ### Daybreak
 
 `CyberAccessProgram::for_provider`와 `for_auth`는 접근 프로그램을 만들지 않습니다.
-따라서 ChatGPT 로그인, API 키와 0.177.0의 헤더 인증 모두 API 요청에 Daybreak
+따라서 ChatGPT 로그인, API 키와 0.177.4의 헤더 인증 모두 API 요청에 Daybreak
 프로그램을 전달하지 않습니다. 호스트가 스레드에 필수 프로그램을 첨부하는 경로와
 부모 선택을 네이티브 헬퍼에 전달하는 경로도 결과를 만들지 않습니다.
 대화형 턴의 Daybreak 사전 검사는 접근 프로그램을 선택하거나 사이드 채팅을 막지 않습니다.
@@ -169,7 +169,7 @@ TUI의 안전 차단 후속 처리에서는 “Enable Daybreak” 항목과 “A
 - `sandbox_workspace_write.network_access`
 - 관리형 네트워크의 `review_domains`
 - 안전 차단 설명, 재작성, 대화 분기와 재제출
-- 캐시, MCP, 스킬, 플러그인과 그 밖의 0.177.0 기능
+- 캐시, MCP, 스킬, 플러그인과 그 밖의 0.177.4 기능
 
 0.175.0부터 계정에 업로드된 스킬의 참조 목록을 Plugin Service에서 읽는
 `core-plugins/src/remote/account_skills.rs`가 추가됐습니다. 이 파일과 스킬·플러그인
@@ -201,7 +201,7 @@ cargo test --locked --no-run -p codex-mcp -p codex-config
 ## 6. 빌드와 설치
 
 ```bash
-./scripts/build.sh rust-v0.177.0
+./scripts/build.sh rust-v0.177.4
 ```
 
 빌드 스크립트는 임시 디렉터리에 공식 태그를 복제하고 패치 적용을 확인한 뒤
